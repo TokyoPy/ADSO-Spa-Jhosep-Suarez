@@ -139,7 +139,24 @@ function registrarCita(&$empleados, $catalogo)
 			continue;
 		}
 
-		$serviciosSeleccionados[] = $numServicio - 1;
+		$indiceServicio = $numServicio - 1;
+
+		$yaSeleccionado = false;
+		foreach($serviciosSeleccionados as $indiceGuardado)
+		{
+			if($indiceGuardado == $indiceServicio)
+			{
+				$yaSeleccionado = true;
+			}
+		}
+
+		if($yaSeleccionado)
+		{
+			echo "Ese servicio ya fue agregado a esta cita \n";
+			continue;
+		}
+
+		$serviciosSeleccionados[] = $indiceServicio;
 
 		$otro = readline("¿Desea agregar otro servicio a esta cita? (s/n): ");
 		if($otro != "s")
